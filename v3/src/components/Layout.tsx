@@ -7,6 +7,10 @@ import styles from "./Layout.module.css"
 // Throwaway header study is loaded only by the dedicated dev command.
 const PrototypeHeader = import.meta.env.DEV && import.meta.env.MODE === "header-prototype"
   ? lazy(() => import("./HeaderPrototype")) : null
+const polishVariant = import.meta.env.DEV && import.meta.env.MODE === "header-prototype"
+  ? new URLSearchParams(window.location.search).get("header") : null
+const HeaderPolish = polishVariant === "links" || polishVariant === "menu"
+  ? lazy(() => import("./HeaderPolishPrototype")) : null
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -18,7 +22,8 @@ export function Layout() {
         main?.focus()
         main?.scrollIntoView()
       }}>{site.skip}</a>
-      {PrototypeHeader ? <Suspense fallback={null}><PrototypeHeader /></Suspense> : <div className={pathname === "/" ? styles.cobalt : undefined}>
+      {HeaderPolish ? <Suspense fallback={null}><HeaderPolish showLinks={polishVariant === "links"} /></Suspense>
+        : PrototypeHeader ? <Suspense fallback={null}><PrototypeHeader /></Suspense> : <div className={pathname === "/" ? styles.cobalt : undefined}>
         <header className={`container ${styles.header}`}>
           <Link className={styles.wordmark} to="/">{site.name}<span aria-hidden="true">.</span></Link>
           <nav className={styles.nav} aria-label={site.navigationLabel}>

@@ -1,5 +1,26 @@
 # V3 header study - round 2
 
+## Clean comparison
+
+Run `npm run prototype:header` and open the two directions in separate tabs.
+The query goes before `#` so the selection stays in place when you follow links.
+
+| Direction | Home | Projects |
+| --- | --- | --- |
+| Visible links | [Home](http://127.0.0.1:4324/portfolio-website/?header=links#/) | [Projects](http://127.0.0.1:4324/portfolio-website/?header=links#/projects) |
+| Compact menu | [Home](http://127.0.0.1:4324/portfolio-website/?header=menu#/) | [Projects](http://127.0.0.1:4324/portfolio-website/?header=menu#/projects) |
+
+Use a phone-width viewport first. The visible row scrolls away and Menu stays
+available. Following owner feedback, both directions use smaller menu labels
+and a two-column disclosure with 44px targets. All options fit together on a
+short phone screen without scrolling inside the menu. On exceptionally short
+viewports any overflow belongs to the page. Both directions converge on
+exposed navigation where there is room. Compare the first view, then scroll
+past the Home hero and open Menu. The [previous prototype](http://127.0.0.1:4324/portfolio-website/#/?variant=drawer)
+and [research note](../research/v3-header-polish.md) provide context.
+
+## Earlier rounds
+
 Throwaway UI for [Explore V3 mobile menus and sticky header behavior](https://github.com/mananjen/portfolio-website/issues/50), part of [Header for V3](https://github.com/mananjen/portfolio-website/issues/48).
 The owner has not chosen a winning design. The ticket stays open for hands-on feedback.
 
